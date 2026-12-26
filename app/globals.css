@@ -201,11 +201,18 @@ h1, .bubble, .pass, .note, .chip, .btn, .stamp, .xp-bar, .tog, .arrow, .send-btn
   .conf { display: none; }
 }
 
+/* ── Tabs for desktop ── */
+.desktop-tabs { display: flex; gap: 6px; padding: 6px 0 10px; border-bottom: 2px solid var(--line); margin-bottom: 8px; flex-wrap: wrap; }
+.desktop-tabs button { padding: 6px 12px; font-size: 12px; font-weight: 700; border: 2px solid var(--ink); background: var(--paper); cursor: pointer; box-shadow: 2px 2px 0 var(--ink); transition: transform .1s, background .1s; }
+.desktop-tabs button:hover { transform: translate(-1px, -1px); }
+.desktop-tabs button.active { background: var(--acc); color: #fff; }
+
 /* ── Tabs for mobile ── */
 .tab-bar { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: var(--paper); border-top: 2px solid var(--ink); z-index: 15; }
 .tab-bar button { flex: 1; padding: 10px 0 14px; font-size: 10px; border: none; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .tab-bar button.active { color: var(--acc); }
 @media (max-width: 899px) {
+  .desktop-tabs { display: none; }
   .tab-bar { display: flex; }
   .main { padding-bottom: 70px; }
 }

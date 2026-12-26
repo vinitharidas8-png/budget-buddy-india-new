@@ -731,6 +731,18 @@ export default function Home() {
             </div>
           )}
 
+          {/* Desktop tab bar */}
+          <nav className="desktop-tabs" aria-label="Main navigation">
+            {(["chat", "txns", "budget", "goals", "insights"] as const).map((tab) => (
+              <button key={tab} className={activeTab === tab ? "active" : ""} onClick={() => setActiveTab(tab)}>
+                {tab === "chat" ? "💬 Coach" :
+                 tab === "txns" ? "📋 Txns" :
+                 tab === "budget" ? "📊 Budget" :
+                 tab === "goals" ? "🎯 Goals" : "💡 Insights"}
+              </button>
+            ))}
+          </nav>
+
           {/* ── Panels ── */}
           <div
             className={`panel ${activeTab === "chat" ? "active" : ""}`}
